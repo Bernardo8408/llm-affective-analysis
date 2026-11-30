@@ -11,7 +11,7 @@ For the July 2026 IPSA working paper, see [the R analysis directory](analysis/ip
 - Original recovered R scripts and historical variants, retained for provenance.
 - [Consolidated reproduction candidate](analysis/ipsa2026/reproduce_ipsa2026.R), assembled with AI assistance in November 2026 from recovered historical commands, with diagnostics and independent comparisons to manuscript results.
 
-The consolidated candidate has not yet been executed in R in the audit environment. Original input CSVs and the full human-validation workflow are not included. Consult the analysis README for dependencies, instructions, and unresolved verification issues. This repository does not yet constitute a validated end-to-end replication package.
+The author ran the consolidated candidate locally in R on November 30, 2026. All 21 fits completed; the results substantially reproduce the manuscript, with numerical discrepancies (especially the non-partisan subgroup) documented in the analysis README. Original input CSVs and the full human-validation workflow are not included. Consult the analysis README for dependencies, instructions, verification results and limitations. This is not yet a validated end-to-end replication package.
 
 ## Contexto acadêmico
 
