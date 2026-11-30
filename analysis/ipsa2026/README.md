@@ -71,3 +71,38 @@ These checks strongly suggest the manuscript H1 point estimates come from v3, no
 - The same 531 video records have mean transcript length 28,660 characters, mean duration 2,055 seconds (median 981) and mean comment count 318 (median 90; sample SD 622). These differ from manuscript descriptives, which require sample and unit reconciliation. No manuscript edits, R model refits, or validation claims were made in this follow-up.
 
 Recommended eventual release: collection and annotation scripts, documented original statistical scripts with version labels, verified output tables and a codebook/input manifest; a reduced analytic dataset only after a separate rights and disclosure review. The human-validation workflow remains unlocated. The default branch remains unchanged.
+
+## Retrospective consolidated reproduction candidate (2026-11-30)
+
+[reproduce_ipsa2026.R](reproduce_ipsa2026.R) is an AI-assisted organizational assembly of recovered author-written analytical commands. It is dated November 2026 and is not represented as the original July 2026 script. Historical scripts remain unchanged. The consolidation supplies explicit dependencies, configurable input/output locations, missing workspace-object construction, fit diagnostics and independent comparison with manuscript values.
+
+### Run locally
+
+Install the required R packages if absent:
+
+```r
+install.packages(c("readr", "dplyr", "lme4", "broom.mixed", "EValue"))
+```
+
+Download the consolidated R script. In RStudio, point to the directory containing all three original CSV files and source the downloaded script:
+
+```r
+Sys.setenv(IPSA_DATA_DIR = "D:/DISSERTAÇÃO/IPSA")
+source(file.choose(), encoding = "UTF-8")
+```
+
+Alternatively, use `Rscript reproduce_ipsa2026.R INPUT_DIRECTORY OUTPUT_DIRECTORY`. The default output directory is IPSA_replication_output inside the input directory. Repeated runs into the same output directory may overwrite reports; use a new directory for each run. No data are uploaded by the script.
+
+### Outputs and validation status
+
+- input_manifest.csv: input checksums (MD5 for identity checking, not security)
+- sample_diagnostics.csv and descriptives.csv: sample and preprocessing checks
+- model_estimates.csv: estimated coefficients, uncertainty and p-values
+- model_diagnostics.csv: model sample counts, optimizer status, singularity, warnings and errors
+- comparison_to_paper.csv: independent comparison of estimates, reported SEs or CIs, and p-values/significance levels against manuscript Tables 1–5, A1 and section 4.2 at displayed precision
+- E_value.txt (or E_value_error.txt): E-value computed from the fitted global model
+- session_info.txt: actual R/package versions
+
+The reference numbers are never used in estimation. Both recovered Table 5 optimizer variants are retained and compared separately; there is no automatic selection based on closeness to the published values. The historical nloptwrap control settings, including calc.derivs=FALSE and maxfun, are preserved; maxfun may not be the operative limit for nloptwrap. Inspect convergence independently. The original row order matters for first-record deduplication. The original video-level anger-density field is retained for H2b/A1. H1's final candidate uses random channel intercepts and no lagged-emotion covariates in the frame-lag specification. Missing emotion values are retained after the left join and handled by model omission and the historical na.rm aggregation. The original lag routine does not explicitly enforce consecutive chunk numbers; nonadjacent lags are counted.
+
+This candidate has been reviewed against the source commands but has not yet been run in R in the audit environment (R unavailable). Do not describe it as a validated or complete reproduction until the author runs it, examines fit diagnostics and reconciles any discrepancies. Annotation validation scripts and the complete public input data are still unavailable. The audit is not a replacement for the author's own methodological account.
