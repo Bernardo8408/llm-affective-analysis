@@ -1,29 +1,18 @@
-# Engenharia do Afeto: Análise Computacional com LLMs
+# Epistemic-Affective Engineering — computational research code
 
-Este repositório contém o código e os notebooks desenvolvidos durante a pesquisa de Mestrado em Sociologia (IESP-UERJ).
+Research on political discourse, frames, emotional expression and comment engagement on YouTube, developed during the author's master's research at IESP-UERJ and subsequent IPSA 2026 working-paper analysis.
 
-O projeto investiga a "engenharia afetiva" em ecossistemas políticos digitais, utilizando métodos computacionais para identificar como emoções e estruturas narrativas são mobilizadas em vídeos do YouTube.
+## Code and documentation
 
-## Objetivo
-Automatizar a leitura hermenêutica de grandes volumes de texto (transcrições de vídeo) para identificar padrões de polarização que escapam à análise de sentimento tradicional.
+The Python scripts at the repository root cover data collection, audio download, transcription, fine-tuning and LLM-based annotation. The political orientation codebook is also at the root.
 
-## Tech Stack & Metodologia
-O pipeline foi construído inteiramente em **Python** e opera nas seguintes etapas:
+For the July 2026 IPSA working paper, see [the R analysis directory](analysis/ipsa2026/README.md), including:
 
-* **Coleta de Dados:** Extração de transcrições via API do YouTube.
-* **Processamento (NLP):** Limpeza e estruturação de dados textuais com `Pandas`.
-* **Classificação com IA:** Uso de **Large Language Models (LLMs)** para anotação semântica de narrativas e afetos.
-* **Análise:** Mensuração de engajamento e correlação com *features* emocionais.
+- Original recovered R scripts and historical variants, retained for provenance.
+- [Consolidated reproduction candidate](analysis/ipsa2026/reproduce_ipsa2026.R), assembled with AI assistance in November 2026 from recovered historical commands, with diagnostics and independent comparisons to manuscript results.
 
-## Estrutura do Repositório
-* `/notebooks`: Jupyter Notebooks com os experimentos de classificação e análise exploratória.
-* `/scripts`: Scripts Python para coleta e processamento em lote.
-* `/data`: Amostras dos datasets utilizados (anonimizados).
+The consolidated candidate has not yet been executed in R in the audit environment. Original input CSVs and the full human-validation workflow are not included. Consult the analysis README for dependencies, instructions, and unresolved verification issues. This repository does not yet constitute a validated end-to-end replication package.
 
-## Contexto Acadêmico
-* **Autor:** Bernardo Cruz
-* **Instituição:** IESP-UERJ
-* **Conferências:** Resultados preliminares apresentados na WAPOR Latam.
+## Contexto acadêmico
 
----
-*Este código é parte de uma pesquisa acadêmica em andamento e focado em reprodutibilidade científica.*
+Pesquisa de mestrado em Sociologia (IESP-UERJ), com resultados preliminares apresentados na WAPOR Latam e desenvolvimento posterior no IPSA Work-in-Progress, julho de 2026. Os códigos Python cobrem coleta, transcrição e classificação; a pasta de análise contém os materiais estatísticos em R recuperados. Os dados brutos não são disponibilizados neste repositório.
